@@ -1,0 +1,177 @@
+root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+  background: #eef2f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 18px;
+  display: grid;
+  place-items: center;
+  background: #a2b6ce;
+}
+
+.container {
+  width: min(100%, 560px);
+  padding: 36px;
+  background: #fff;
+  border: 1px solid #dce3ed;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgb(24 39 63 / 9%);
+}
+
+.title {
+  margin: 0 0 26px;
+  color: #152238;
+  font-size: clamp(1.8rem, 5vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.form-input {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.form-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 15px;
+  color: #172033;
+  font: inherit;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid #aeb9c9;
+  border-radius: 8px;
+}
+
+.form-input input::placeholder {
+  color: #66748a;
+}
+
+.form-input input:focus {
+  border-color: #2456b3;
+  outline: 3px solid rgb(36 86 179 / 17%);
+}
+
+.form-input button {
+  min-height: 50px;
+  padding: 0 20px;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #2456b3;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.form-input button:hover {
+  background: #19458f;
+}
+.form-input button:focus-visible {
+  outline: 3px solid #8caee9;
+  outline-offset: 3px;
+}
+
+.message:empty {
+  display: none;
+}
+.message {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  color: #8d2525;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: #fff0f0;
+  border-radius: 5px;
+}
+
+.display-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.display-info > div:not(.icon) {
+  min-width: 0;
+  padding: 16px;
+
+  border-radius: 9px;
+}
+
+.display-info > div p {
+  margin: 0 0 8px;
+  color: #4c5b70;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.display-info > div span {
+  display: block;
+  color: #172033;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.display-info .current-temperature {
+  grid-column: 1 / -1;
+  padding: 22px;
+  background: #210472;
+  border: 0;
+}
+
+.display-info .current-temperature p {
+  color: #e4edff;
+}
+.display-info .current-temperature span {
+  color: #fff;
+  font-size: clamp(2.5rem, 10vw, 3.25rem);
+  letter-spacing: -0.04em;
+}
+
+.display-info .icon {
+  grid-column: 1 / -1;
+  display: grid;
+  min-height: 58px;
+  place-items: center;
+}
+
+.display-info .icon img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+@media (max-width: 460px) {
+  .container {
+    padding: 24px 18px;
+  }
+  .form-input {
+    flex-direction: column;
+  }
+  .display-info {
+    gap: 9px;
+  }
+  .display-info > div:not(.icon) {
+    padding: 13px;
+  }
+}
